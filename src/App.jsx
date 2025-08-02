@@ -1,25 +1,14 @@
 import { useState } from "react";
-import questions from "./data";
+import data from "./data";
+import Question from "./Question";
+import Questions from "./Questions";
 
 const App = () => {
-  const [open, setOpen] = useState(false);
+  const [questions, setQuestions] = useState(data);
 
   return (
-    <main className="container">
-      <h1>Questions</h1>
-      {
-        (questions.map = (question) => {
-          const [id, info, title] = question;
-          return (
-            <section>
-              <div className="question">
-                <header>{title}</header>
-                {open} && <p>{info}</p>
-              </div>
-            </section>
-          );
-        })
-      }
+    <main>
+      <Questions questions={questions} />
     </main>
   );
 };
